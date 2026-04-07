@@ -1,0 +1,359 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD24\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">05/03/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">20:32:34</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc" class="file"><acronym title="E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc">E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">9</td></tr>
+</table>
+</td>
+</table><a name="ID5T4NBBVXSTJ4IJE4LUSHDP0YMDNZ4MVXR5ARIMPUD0NJNDBAMEZI"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCC3INLA2SIVZK3BH2MGQET5XUEB0YZZQUI4EN0BZKB0YJCQIKYXL">Clearance Constraint (Gap=7mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3JWVJPXPTRXIM1H14JMXYLOIPKFALUXQUKMN5AL5N1NUQA5UU14L">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0CTY4QRZNKGVNDHFND5TZGUOEK2FZNDIP3NEEBIXWT1UFD3ZKKPJ">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDG0EEIIPSK4O0IL5TVQ5MDGUXHIDHK1XITBBPI0B2YS0YDFVAUQZP">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQ113H0C4MC2KB4JTSAWVIAN4QKW0VU0OKH1RH5DFK5BTK4EOQZRH">Width Constraint (Min=8mil) (Max=100mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWUJ3FDFROTYTFUR03C3UIYOIYL5EJXQ0B4PP30B341IUFZNNS54J">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZDGZOPDCPLDOEALXVSZVQ1R25E31HKU0CIKMDVPXYXGV12CB2FX">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVI0DO0O5HU4MMI40ZTLAKEHRBKTJDWF42IIIVLPOX44UFOUDEDVD">Hole Size Constraint (Min=0.984mil) (Max=137.795mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDP0OUE4N3YCE1F1MXBTEXVJ3RSDXJJYV0UVELUVEWSM2IV3A2PKBC">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDB1AICKGX5DVSOA1JIV0I0NUEDPZGLERPFSPICYD2GVW54LQZHSNJ">Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)</a></td>
+<td class="column2">9</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIXXRXXPTUUGAEOSOLYYHIK2MBD1X5JMDPXMQ2SKBICIFM03Z0M2P">Silk To Solder Mask (Clearance=7mil) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0Z4OEPU4WCIV2WJTR22UE35JNRWIVFHPU121SCWJVMQ2DBXYY1K">Silk to Silk (Clearance=7mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVEX0TRXTSTMUK5GFY2HRYXK4WBDDJDDILTND3XD4U4XEDWSDD3PE">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDC315YTIQS0YGGAO5VR2UZIOEZX4JTRCNKIVCXINDC3BDHGRZX0H">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">9</td>
+</tr>
+</table><br><a name="IDB1AICKGX5DVSOA1JIV0I0NUEDPZGLERPFSPICYD2GVW54LQZHSNJ"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3861.627mil|Location2.X=3866.814mil|Location1.Y=5543.269mil|Location2.Y=5548.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3861.627mil|Location2.X=3866.814mil|Location1.Y=5543.269mil|Location2.Y=5548.456mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.921mil &lt; 3.937mil) Between Pad J1-(3864.22mil,5563.118mil) on Multi-Layer And Pad J1-A1_B12(3852.016mil,5520.795mil) on Bottom Layer [Bottom Solder] Mask Sliver [0.921mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3866.878mil|Location2.X=3876.43mil|Location1.Y=5543.648mil|Location2.Y=5550.39mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3866.878mil|Location2.X=3876.43mil|Location1.Y=5543.648mil|Location2.Y=5550.39mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.759mil &lt; 3.937mil) Between Pad J1-(3864.22mil,5563.118mil) on Multi-Layer And Pad J1-A4_B9(3883.512mil,5520.795mil) on Bottom Layer [Bottom Solder] Mask Sliver [1.759mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4089.186mil|Location2.X=4094.373mil|Location1.Y=5543.269mil|Location2.Y=5548.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4089.186mil|Location2.X=4094.373mil|Location1.Y=5543.269mil|Location2.Y=5548.456mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.921mil &lt; 3.937mil) Between Pad J1-(4091.78mil,5563.118mil) on Multi-Layer And Pad J1-B1_A12(4103.984mil,5520.795mil) on Bottom Layer [Bottom Solder] Mask Sliver [0.921mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4083.935mil|Location2.X=4093.518mil|Location1.Y=5542.188mil|Location2.Y=5548.835mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4083.935mil|Location2.X=4093.518mil|Location1.Y=5542.188mil|Location2.Y=5548.835mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.759mil &lt; 3.937mil) Between Pad J1-(4091.78mil,5563.118mil) on Multi-Layer And Pad J1-B4_A9(4072.488mil,5520.795mil) on Bottom Layer [Bottom Solder] Mask Sliver [1.759mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3818.786mil|Location2.X=3823.973mil|Location1.Y=4239.078mil|Location2.Y=4244.265mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3818.786mil|Location2.X=3823.973mil|Location1.Y=4239.078mil|Location2.Y=4244.265mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.37mil &lt; 3.937mil) Between Pad U1-51(3821.732mil,4279.331mil) on Bottom Layer And Via (3820.5mil,4214mil) from Top Layer to Bottom Layer [Bottom Solder] Mask Sliver [2.37mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3995.158mil|Location2.X=4000.345mil|Location1.Y=4315.101mil|Location2.Y=4320.288mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3995.158mil|Location2.X=4000.345mil|Location1.Y=4315.101mil|Location2.Y=4320.288mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.878mil &lt; 3.937mil) Between Pad U1-60(3998.898mil,4279.331mil) on Bottom Layer And Via (3995mil,4346mil) from Top Layer to Bottom Layer [Bottom Solder] Mask Sliver [3.878mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4034.426mil|Location2.X=4039.613mil|Location1.Y=4238.534mil|Location2.Y=4243.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4034.426mil|Location2.X=4039.613mil|Location1.Y=4238.534mil|Location2.Y=4243.721mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.579mil &lt; 3.937mil) Between Pad U1-62(4038.268mil,4279.331mil) on Bottom Layer And Via (4034mil,4213mil) from Top Layer to Bottom Layer [Bottom Solder] Mask Sliver [3.579mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3642.406mil|Location2.X=3651.825mil|Location1.Y=4293.406mil|Location2.Y=4300.167mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3642.406mil|Location2.X=3651.825mil|Location1.Y=4293.406mil|Location2.Y=4300.167mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.141mil &lt; 3.937mil) Between Via (3636mil,4321mil) from Top Layer to Bottom Layer And Via (3654mil,4271mil) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.141mil] / [Bottom Solder] Mask Sliver [0.141mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3808.906mil|Location2.X=3818.433mil|Location1.Y=4182.938mil|Location2.Y=4189.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3808.906mil|Location2.X=3818.433mil|Location1.Y=4182.938mil|Location2.Y=4189.593mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.921mil &lt; 3.937mil) Between Via (3802.5mil,4160mil) from Top Layer to Bottom Layer And Via (3820.5mil,4214mil) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [3.921mil] / [Bottom Solder] Mask Sliver [3.921mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

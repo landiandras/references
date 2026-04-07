@@ -1,0 +1,60 @@
+Protel Design System Design Rule Check
+PCB File : E:\Egyetem\Cheapdeck\PCB_Project\Cheapdeck.PcbDoc
+Date     : 05/03/2026
+Time     : 20:32:34
+
+Processing Rule : Clearance Constraint (Gap=7mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=8mil) (Max=100mil) (Preferred=10mil) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.984mil) (Max=137.795mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)
+   Violation between Minimum Solder Mask Sliver Constraint: (0.921mil < 3.937mil) Between Pad J1-(3864.22mil,5563.118mil) on Multi-Layer And Pad J1-A1_B12(3852.016mil,5520.795mil) on Bottom Layer [Bottom Solder] Mask Sliver [0.921mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (1.759mil < 3.937mil) Between Pad J1-(3864.22mil,5563.118mil) on Multi-Layer And Pad J1-A4_B9(3883.512mil,5520.795mil) on Bottom Layer [Bottom Solder] Mask Sliver [1.759mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.921mil < 3.937mil) Between Pad J1-(4091.78mil,5563.118mil) on Multi-Layer And Pad J1-B1_A12(4103.984mil,5520.795mil) on Bottom Layer [Bottom Solder] Mask Sliver [0.921mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (1.759mil < 3.937mil) Between Pad J1-(4091.78mil,5563.118mil) on Multi-Layer And Pad J1-B4_A9(4072.488mil,5520.795mil) on Bottom Layer [Bottom Solder] Mask Sliver [1.759mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.37mil < 3.937mil) Between Pad U1-51(3821.732mil,4279.331mil) on Bottom Layer And Via (3820.5mil,4214mil) from Top Layer to Bottom Layer [Bottom Solder] Mask Sliver [2.37mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.878mil < 3.937mil) Between Pad U1-60(3998.898mil,4279.331mil) on Bottom Layer And Via (3995mil,4346mil) from Top Layer to Bottom Layer [Bottom Solder] Mask Sliver [3.878mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.579mil < 3.937mil) Between Pad U1-62(4038.268mil,4279.331mil) on Bottom Layer And Via (4034mil,4213mil) from Top Layer to Bottom Layer [Bottom Solder] Mask Sliver [3.579mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (0.141mil < 3.937mil) Between Via (3636mil,4321mil) from Top Layer to Bottom Layer And Via (3654mil,4271mil) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.141mil] / [Bottom Solder] Mask Sliver [0.141mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.921mil < 3.937mil) Between Via (3802.5mil,4160mil) from Top Layer to Bottom Layer And Via (3820.5mil,4214mil) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [3.921mil] / [Bottom Solder] Mask Sliver [3.921mil]
+Rule Violations :9
+
+Processing Rule : Silk To Solder Mask (Clearance=7mil) (IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=7mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 9
+Waived Violations : 0
+Time Elapsed        : 00:00:00
